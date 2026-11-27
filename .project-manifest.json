@@ -1,0 +1,39 @@
+{
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "press",
+      "path": "press",
+      "responsibility": "栅格、分色、网屏、套印、合成、覆盖报告、归档以及 HTTP"
+    },
+    {
+      "id": "screen",
+      "path": "web",
+      "responsibility": "本地解码、调节参数、比较版图和下载"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "color",
+      "name": "生成并核对合成及四版",
+      "entry": "生成并核对合成及四版",
+      "success": "默认色卡输出四版和合成图",
+      "failure": "RGBA 长度不匹配返回错误",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "register",
+      "name": "调整套印位移后导出",
+      "entry": "调整套印位移后导出",
+      "success": "移出图幅的网点不计入套印覆盖且 ZIP 与预览一致",
+      "failure": "未知纸基拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "language": "Python 3.10+, JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".js"
+  ],
+  "build_command": "python3 -m compileall -q press",
+  "run_command": "python3 -m press",
+  "testing": "deferred"
+}
