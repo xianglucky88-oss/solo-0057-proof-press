@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold-over window · Proof Press</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1>Fold-over window</h1>
+  <p id="status" role="status">Loading work order</p>
+  <p><a href="/">← Back to the four-colour proof</a></p>
+</header>
+<main>
+  <section class="preview">
+    <h2>Work order</h2>
+    <label>Front artwork <input type="file" accept="image/*" id="front-file"></label>
+    <label>Back artwork (optional; defaults to front) <input type="file" accept="image/*" id="back-file"></label>
+    <p id="source">Using the built-in colour chart on both sides.</p>
+    <label>Load work-order JSON <input type="file" accept="application/json,.json" id="order-file"></label>
+    <p id="order-summary">Nominal order loaded.</p>
+
+    <fieldset>
+      <legend>Sheet &amp; fold</legend>
+      <label>Crease (cell edge) <input type="number" id="crease" min="1" step="1" value="12" required></label>
+      <label>Paper
+        <select id="paper">
+          <option value="white">White</option>
+          <option value="warm">Warm</option>
+          <option value="gray">Cool gray</option>
+        </select>
+      </label>
+      <label>Screen cell (px, ≥ 2 for binary) <input type="number" id="cell" min="2" max="16" step="1" value="5" required></label>
+      <label>Back retouch patch, one rectangle per line (x, y, w, h) <textarea id="patch" rows="1">12,0,12,8</textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Left-panel window &amp; glue</legend>
+      <label>Window (x, y, w, h) <input type="text" id="window" value="5,2,3,3"></label>
+      <label>Glue rectangles, one per line (x, y, w, h) <textarea id="glue" rows="2">4,6,2,1</textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Sign-off sample (RGB per window pixel)</legend>
+      <label>Colour <input type="color" id="sig-color" value="#3033c0"></label>
+      <label>Per-channel tolerance (r, g, b) <input type="text" id="tolerance" value="3,3,3"></label>
+      <label><input type="checkbox" id="sig-uniform" checked> Same RGB for every window pixel</label>
+      <textarea id="signature" rows="3" hidden></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Die-cut / crease combinations</legend>
+      <label>Die-cut offsets, one per line (dx, dy) <textarea id="dies" rows="2">0,0</textarea></label>
+      <label>Crease edges, one per line <textarea id="creases" rows="2">12</textarea></label>
+      <p id="conditions">Nominal combination is always included.</p>
+    </fieldset>
+
+    <button id="run">Make fold proof</button>
+  </section>
+
+  <section>
+    <h2>Result</h2>
+    <label>View
+      <select id="view"><option value="carton">Carton</option></select>
+    </label>
+    <img id="image" alt="Fold carton" hidden>
+    <div id="readings" aria-live="polite"></div>
+    <p id="failure" role="alert"></p>
+    <button id="save" disabled>Save PNG</button>
+    <button id="bundle" disabled>Save plate bundle</button>
+  </section>
+</main>
+<script type="module" src="fold.js"></script>
+</html>

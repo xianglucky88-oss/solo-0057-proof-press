@@ -9,7 +9,7 @@
     {
       "id": "screen",
       "path": "web",
-      "responsibility": "本地解码、调节参数、比较版图和下载"
+      "responsibility": "本地解码、调节参数、比较版图、下载，以及开窗折套工单页"
     }
   ],
   "workflows": [
@@ -30,6 +30,17 @@
       "entry": "调整套印位移后导出",
       "success": "移出图幅的网点不计入套印覆盖且 ZIP 与预览一致",
       "failure": "未知纸基拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "fold",
+      "name": "开窗折套工单求解",
+      "entry": "为全部刀口与压线组合求同一套可交付两面印版",
+      "success": "窗内背面签样逐点达标、胶位无墨且各工况成品图按折后外轮廓取景",
+      "failure": "窗口或胶位越界、失去承接或修补区无法满足时返回 422 并指出工况与落点",
       "module_ids": [
         "press",
         "screen"

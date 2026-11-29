@@ -1,0 +1,11 @@
+{
+  "crease": 180,
+  "window": {"x": 60, "y": 40, "width": 24, "height": 18},
+  "glue": [{"x": 40, "y": 200, "width": 30, "height": 10}],
+  "signature": [[250, 249, 244]],
+  "tolerance": [6, 6, 6],
+  "patch": [{"x": 180, "y": 0, "width": 180, "height": 240}],
+  "dies": [[0, 0], [2, 0]],
+  "creases": [178, 180],
+  "settings": {"cell": 5, "paper": "white"}
+}
