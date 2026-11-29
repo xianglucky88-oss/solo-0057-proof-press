@@ -15,4 +15,6 @@ def proof(raster, settings):
     for name, plate in zip(PLATES, printed):
         inverse = bytes(255 - value for value in plate)
         images[name] = encode_png(width, height, inverse, color=False)
-    return payload(images, {'separated': coverage(plates), 'registered': coverage(printed)})
+    result = payload(images, {'separated': coverage(plates), 'registered': coverage(printed)})
+    result['width'], result['height'] = width, height
+    return result

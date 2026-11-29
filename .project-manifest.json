@@ -4,12 +4,12 @@
     {
       "id": "press",
       "path": "press",
-      "responsibility": "栅格、分色、网屏、套印、合成、覆盖报告、归档以及 HTTP"
+      "responsibility": "栅格、分色、网屏、套印、标靶、测量求解、合成、覆盖报告、归档以及 HTTP"
     },
     {
       "id": "screen",
       "path": "web",
-      "responsibility": "本地解码、调节参数、比较版图和下载"
+      "responsibility": "本地解码、调节参数、比较版图、测图导入与复核、修正应用和下载"
     }
   ],
   "workflows": [
@@ -30,6 +30,17 @@
       "entry": "调整套印位移后导出",
       "success": "移出图幅的网点不计入套印覆盖且 ZIP 与预览一致",
       "failure": "未知纸基拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "measure",
+      "name": "导入测图求解并应用套准修正",
+      "entry": "导入测图求解并应用套准修正",
+      "success": "每版至少两个标靶且证据一致时给出修正，试印复核各版标靶中心相差不超过半个纸面像素",
+      "failure": "证据不足、证据冲突或复核超差时指出对应版并拒绝应用",
       "module_ids": [
         "press",
         "screen"

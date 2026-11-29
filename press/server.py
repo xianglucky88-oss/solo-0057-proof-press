@@ -1,7 +1,8 @@
 import os
 from wsgiref.simple_server import make_server
 
-from .request import read_request
+from .measure import MeasureError, measure
+from .request import read_measure_request, read_request
 from .response import send_json
 from .static import serve
 from .workflow import proof
@@ -16,7 +17,17 @@ def application(environ, start):
         except (ValueError, RecursionError) as error:
             return send_json(start, '400 Bad Request', {'error': str(error)})
         return send_json(start, '200 OK', output)
-    if method == 'GET' and path != '/api/proof':
+    if path == '/api/measure' and method == 'POST':
+        try:
+            width, height, scans = read_measure_request(environ)
+            output = measure(width, height, scans)
+        except MeasureError as error:
+            return send_json(start, '422 Unprocessable Entity',
+                             {'error': str(error), 'plates': error.plates})
+        except (ValueError, RecursionError) as error:
+            return send_json(start, '400 Bad Request', {'error': str(error)})
+        return send_json(start, '200 OK', output)
+    if method == 'GET' and path not in ('/api/proof', '/api/measure'):
         return serve(path, start)
     return send_json(start, '405 Method Not Allowed', {'error':'Wrong method.'})
 
