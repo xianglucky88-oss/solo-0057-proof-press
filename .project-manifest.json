@@ -4,12 +4,12 @@
     {
       "id": "press",
       "path": "press",
-      "responsibility": "栅格、分色、网屏、套印、合成、覆盖报告、归档以及 HTTP"
+      "responsibility": "栅格、分色、网屏、套印、合成、覆盖报告、批量计划与复验、归档以及 HTTP"
     },
     {
       "id": "screen",
       "path": "web",
-      "responsibility": "本地解码、调节参数、比较版图和下载"
+      "responsibility": "本地解码、调节参数、比较版图、圈画保护区、查看实印合成与下载"
     }
   ],
   "workflows": [
@@ -30,6 +30,28 @@
       "entry": "调整套印位移后导出",
       "success": "移出图幅的网点不计入套印覆盖且 ZIP 与预览一致",
       "failure": "未知纸基拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "按交付单排最少清洁的上机计划",
+      "entry": "按交付单排最少清洁的上机计划",
+      "success": "每张保护区在各自允许的灰差内合格且清洁次数最少，给出装纸方向与清洁空档",
+      "failure": "没有可行计划时明确告知，非法方向或空档拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "复验实印并下载整批合成",
+      "entry": "复验实印并下载整批合成",
+      "success": "符合交付单的实印记录可查看和下载每张按阅读方向显示的含蹭墨合成，制版灰图沿用当张原有四版",
+      "failure": "超差时指出印张与纸面落点",
       "module_ids": [
         "press",
         "screen"

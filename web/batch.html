@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Card run · 连续小卡打样</title><link rel="stylesheet" href="batch.css">
+<header><h1>Card run</h1><p id="status" role="status">Paste the delivery order to begin.</p><p class="note"><a href="/">Single proof workbench</a> · Same-size cards in one continuous run against the paper guide roller.</p></header>
+<main>
+<section>
+<h2>Delivery order · 交付单</h2>
+<label>Delivery order JSON<textarea id="order" spellcheck="false" placeholder='{"sheets":[{"artwork":{"width":…,"height":…,"pixels":"…"},"orientations":["forward","turn"],"regions":[{"x":…,"y":…,"width":…,"height":…}],"tolerance":0,"settings":{…}}],"gaps":[0,2],"contacts":[[x,y],…]}'></textarea></label>
+<div class="row"><button id="preview">Preview sheets</button><button id="plan">Plan the run</button></div>
+<p id="order-status" class="note" aria-live="polite"></p>
+<h2>Plan · 上机计划</h2>
+<div id="plan-out"><p class="note">No plan yet.</p></div>
+<h2>Actual run record · 实印记录</h2>
+<p class="note">One direction per sheet from the allowed set; cleanings only in the delivery order's marked gaps. An empty list means no cleaning.</p>
+<label>Record JSON<textarea id="actual" spellcheck="false"></textarea></label>
+<div class="row"><button id="verify">Verify actual run</button></div>
+<p id="actual-status" class="note" aria-live="polite"></p>
+<h2>Actual composites · 实印合成</h2>
+<p class="note">Each sheet is shown in its reading direction, including roller smear outside the protected areas. Plates for platemaking are the sheet's own screened, registered four.</p>
+<div class="row"><button id="download-zip" disabled>Download batch ZIP</button></div>
+<div id="verify-out" class="sheet-list"></div>
+</section>
+<section>
+<h2>Reader · 阅读方向样张</h2>
+<p class="note">Draw a protected area on a sheet as the operator reads it, then give the allowed per-channel gray difference from the clean proof. The area attaches to that sheet only.</p>
+<div class="row"><select id="sheet-picker" disabled></select></div>
+<canvas id="board" width="360" height="240" hidden></canvas>
+<div class="row"><label>X <input type="number" id="rx" min="0" value="0"></label><label>Y <input type="number" id="ry" min="0" value="0"></label><label>W <input type="number" id="rw" min="1" value="1"></label><label>H <input type="number" id="rh" min="1" value="1"></label></div>
+<div class="row"><label>Allowance R <input type="number" id="tol-r" min="0" max="255" value="0"></label><label>G <input type="number" id="tol-g" min="0" max="255" value="0"></label><label>B <input type="number" id="tol-b" min="0" max="255" value="0"></label></div>
+<div class="row"><button id="add-region" disabled>Add region</button><button id="clear-regions" disabled>Clear sheet regions</button></div>
+<p id="reader-status" class="note" aria-live="polite"></p>
+<div id="region-list"></div>
+<h3>Composite view</h3>
+<img id="view" alt="Composite proof" hidden>
+<div class="row"><select id="view-kind" disabled></select><button id="save-view" disabled>Save PNG</button></div>
+</section>
+</main>
+<script type="module" src="batch.js"></script>
+</html>
