@@ -20,6 +20,7 @@ class Settings:
     paper: str
     cell: int
     offsets: list
+    zone: object
 
     @classmethod
     def parse(cls, document):
@@ -35,6 +36,10 @@ class Settings:
             if (not isinstance(pair, list) or len(pair) != 2
                     or any(type(value) is not int or abs(value) > 32 for value in pair)):
                 raise ValueError('Registration offsets must be integers from −32 to +32.')
-        return cls(number(document,'black',0,100,75)/100,
-                   number(document,'ink',100,400,260)/100,
-                   color, number(document,'cell',0,16,5,True), offsets)
+        zone_document = document.get('zone')
+        if zone_document is not None and not isinstance(zone_document, dict):
+            raise ValueError('Ink zone must be an object.')
+        return cls(number(document, 'black', 0, 100, 75) / 100,
+                   number(document, 'ink', 100, 400, 260) / 100,
+                   color, number(document, 'cell', 0, 16, 5, True),
+                   offsets, zone_document)
