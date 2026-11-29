@@ -1,9 +1,28 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Proof Press</title><link rel="stylesheet" href="style.css">
 <header><h1>Proof Press</h1><p id="status" role="status">Preparing chart</p></header>
-<main><section class="preview"><label>Open image <input type="file" accept="image/*" id="file"></label><button id="chart">Use color chart</button><p id="source">Built-in color chart</p><h2 id="plate-name">Composite proof</h2><img id="image" alt="Composite proof" hidden><label>View <select id="plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option></select></label><div id="readings" aria-live="polite"></div><button id="save" disabled>Save PNG</button> <button id="bundle" disabled>Save plate bundle</button></section>
+<main><section class="preview"><label>Open image <input type="file" accept="image/*" id="file"></label><button id="chart">Use color chart</button><p id="source">Built-in color chart</p><h2 id="plate-name">Composite proof</h2><img id="image" alt="Composite proof" hidden><label>View <select id="plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option><option value="retouchFilm" disabled>Retouch film</option><option value="lowPlate" disabled>Actual plate · low exposure</option><option value="highPlate" disabled>Actual plate · high exposure</option><option value="proofLow" disabled>Composite proof · low exposure</option><option value="proofHigh" disabled>Composite proof · high exposure</option></select></label><div id="readings" aria-live="polite"></div><button id="save" disabled>Save PNG</button> <button id="bundle" disabled>Save plate bundle</button> <button id="retouch-bundle" hidden>Save retouch bundle</button></section>
 <section><h2>Press setup</h2><form id="settings"><label>Paper <select name="paper"><option value="white">White</option><option value="warm">Warm</option><option value="gray">Cool gray</option></select></label><label>Black generation (%) <input type="number" name="black" min="0" max="100" value="75" required></label><label>Ink limit (%) <input type="number" name="ink" min="100" max="400" value="260" required></label><label>Screen cell (px, 0–1 = off) <input type="number" name="cell" min="0" max="16" value="5" required></label><fieldset><legend>Registration offsets (px)</legend><table><thead><tr><th>Plate</th><th>X</th><th>Y</th></tr></thead><tbody>
 <tr><th scope="row">C</th><td><input aria-label="Cyan X" name="Cx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Cyan Y" name="Cy" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">M</th><td><input aria-label="Magenta X" name="Mx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Magenta Y" name="My" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">Y</th><td><input aria-label="Yellow X" name="Yx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Yellow Y" name="Yy" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">K</th><td><input aria-label="Black X" name="Kx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Black Y" name="Ky" type="number" min="-32" max="32" value="0" required></td></tr>
-</tbody></table></fieldset><button>Make proof</button></form></section></main><script type="module" src="main.js"></script></html>
+</tbody></table></fieldset><button>Make proof</button></form>
+<form id="retouch"><h2>Screen-film retouch</h2>
+<label>Retouch plate <select name="plate"><option value="C">Cyan</option><option value="M">Magenta</option><option value="Y">Yellow</option><option value="K" selected>Black</option></select></label>
+<p class="hint">White cells are existing openings. Click an opening to paint the active mark; click a mark again to erase. At most 16 openings may be blacked.</p>
+<div class="tools"><label><input type="radio" name="tool" value="black" checked> Blackable opening</label>
+<label><input type="radio" name="tool" value="fine"> Fine stroke (must print)</label>
+<label><input type="radio" name="tool" value="hole"> Keep-open hole</label>
+<button type="button" id="clear-marks">Clear marks</button></div>
+<canvas id="film" width="360" height="240" hidden></canvas>
+<p id="mark-count" class="hint"></p>
+<fieldset><legend>3×3 exposure weights</legend><table id="weights"><tbody>
+<tr><td><input type="number" min="0" step="any" value="1" required></td><td><input type="number" min="0" step="any" value="1" required></td><td><input type="number" min="0" step="any" value="1" required></td></tr>
+<tr><td><input type="number" min="0" step="any" value="1" required></td><td><input type="number" min="0" step="any" value="1" required></td><td><input type="number" min="0" step="any" value="1" required></td></tr>
+<tr><td><input type="number" min="0" step="any" value="1" required></td><td><input type="number" min="0" step="any" value="1" required></td><td><input type="number" min="0" step="any" value="1" required></td></tr>
+</tbody></table></fieldset>
+<label>Low-exposure threshold (fine strokes) <input name="lowThreshold" type="number" min="0" step="any" value="6" required></label>
+<label>High-exposure threshold (holes) <input name="highThreshold" type="number" min="0" step="any" value="4" required></label>
+<button>Make retouch film</button>
+<p id="retouch-status" class="hint" role="status"></p>
+</form></section></main><script type="module" src="main.js"></script></html>
