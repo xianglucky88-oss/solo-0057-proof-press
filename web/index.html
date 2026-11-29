@@ -6,4 +6,40 @@
 <tr><th scope="row">M</th><td><input aria-label="Magenta X" name="Mx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Magenta Y" name="My" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">Y</th><td><input aria-label="Yellow X" name="Yx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Yellow Y" name="Yy" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">K</th><td><input aria-label="Black X" name="Kx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Black Y" name="Ky" type="number" min="-32" max="32" value="0" required></td></tr>
-</tbody></table></fieldset><button>Make proof</button></form></section></main><script type="module" src="main.js"></script></html>
+</tbody></table></fieldset><button>Make proof</button></form></section>
+<section class="impose"><h2>Label imposition</h2>
+<form id="imp-settings">
+<div class="imp-cols">
+<fieldset><legend>Sheet</legend>
+<label>Paper width (mm) <input type="number" name="width" min="1" max="512" value="200" required></label>
+<label>Paper height (mm) <input type="number" name="height" min="1" max="512" value="150" required></label>
+<label>Pixels per mm <input type="number" name="ppm" min="1" max="512" value="2" required></label>
+<fieldset><legend>Unprintable margins (mm)</legend><div class="imp-grid">
+<label>Top <input type="number" name="margin-top" min="0" max="511" value="5" required></label>
+<label>Right <input type="number" name="margin-right" min="0" max="511" value="5" required></label>
+<label>Bottom <input type="number" name="margin-bottom" min="0" max="511" value="5" required></label>
+<label>Left <input type="number" name="margin-left" min="0" max="511" value="5" required></label>
+</div></fieldset></fieldset>
+<fieldset><legend>Press</legend>
+<label>Paper <select name="paper"><option value="white">White</option><option value="warm">Warm</option><option value="gray">Cool gray</option></select></label>
+<label>Black generation (%) <input type="number" name="black" min="0" max="100" value="75" required></label>
+<label>Ink limit (%) <input type="number" name="ink" min="100" max="400" value="260" required></label>
+<label>Screen cell (px, 0–1 = off) <input type="number" name="cell" min="0" max="16" value="5" required></label>
+</fieldset>
+</div>
+<h3>Pieces <button type="button" id="imp-add">Add piece</button></h3>
+<div id="imp-pieces"></div>
+<button>Impose sheet</button>
+</form>
+<p id="imp-status" role="status"></p>
+<div id="imp-results" hidden>
+<h3 id="imp-plate-name">Composite proof</h3>
+<canvas id="imp-view"></canvas>
+<div><label>View <select id="imp-plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option></select></label>
+<label><input type="checkbox" id="imp-guides" checked> Show frames and cut lines</label></div>
+<div id="imp-readings" aria-live="polite"></div>
+<h3>Piece cuts</h3>
+<div id="imp-cuts"></div>
+<button id="imp-save" type="button">Save PNG</button> <button id="imp-bundle" type="button">Save imposition bundle</button>
+</div>
+</section></main><script type="module" src="main.js"></script><script type="module" src="impose.js"></script></html>

@@ -1,7 +1,8 @@
 import os
 from wsgiref.simple_server import make_server
 
-from .request import read_request
+from .impose import impose
+from .request import read_imposition, read_request
 from .response import send_json
 from .static import serve
 from .workflow import proof
@@ -16,7 +17,13 @@ def application(environ, start):
         except (ValueError, RecursionError) as error:
             return send_json(start, '400 Bad Request', {'error': str(error)})
         return send_json(start, '200 OK', output)
-    if method == 'GET' and path != '/api/proof':
+    if path == '/api/impose' and method == 'POST':
+        try:
+            output = impose(read_imposition(environ))
+        except (ValueError, RecursionError) as error:
+            return send_json(start, '400 Bad Request', {'error': str(error)})
+        return send_json(start, '200 OK', output)
+    if method == 'GET' and not path.startswith('/api/'):
         return serve(path, start)
     return send_json(start, '405 Method Not Allowed', {'error':'Wrong method.'})
 

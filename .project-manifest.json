@@ -4,12 +4,12 @@
     {
       "id": "press",
       "path": "press",
-      "responsibility": "栅格、分色、网屏、套印、合成、覆盖报告、归档以及 HTTP"
+      "responsibility": "栅格、分色、网屏、套印、拼版、合成、覆盖报告、归档以及 HTTP"
     },
     {
       "id": "screen",
       "path": "web",
-      "responsibility": "本地解码、调节参数、比较版图和下载"
+      "responsibility": "本地解码、调节参数、拼版录入、比较版图和下载"
     }
   ],
   "workflows": [
@@ -30,6 +30,17 @@
       "entry": "调整套印位移后导出",
       "success": "移出图幅的网点不计入套印覆盖且 ZIP 与预览一致",
       "failure": "未知纸基拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "impose",
+      "name": "拼版交付一到六件来稿",
+      "entry": "拼版交付一到六件来稿",
+      "success": "整张合成、四版、逐件成品图与裁切位置一起导出",
+      "failure": "排不下或输入越界时明确报错，表单保留原设置",
       "module_ids": [
         "press",
         "screen"
