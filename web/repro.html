@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>返印重制工作台 · Proof Press</title>
+<link rel="stylesheet" href="style.css">
+<header><h1>返印重制工作台</h1><p id="status" role="status">等待录入</p>
+<nav><a href="/">← 返回四色打样</a></nav></header>
+<main>
+<section class="preview">
+  <h2>来件</h2>
+  <label>C 版灰版（PNG）<input type="file" accept="image/png" id="plate_c"></label>
+  <label>M 版灰版（PNG）<input type="file" accept="image/png" id="plate_m"></label>
+  <label>Y 版灰版（PNG）<input type="file" accept="image/png" id="plate_y"></label>
+  <label>K 版灰版（PNG）<input type="file" accept="image/png" id="plate_k"></label>
+  <label>本单 RGB 签样（PNG，同尺寸）<input type="file" accept="image/png" id="proof"></label>
+  <p id="source">五张图须为同一尺寸；灰版按原样读取（白处 0 / 黑处 255）。</p>
+  <h2>合成结果</h2>
+  <label>查看 <select id="view">
+    <option value="retained_proof">全留合成（四版现状）</option>
+    <option value="remade_proof">重制后合成</option>
+  </select></label>
+  <img id="image" alt="合成预览" hidden>
+  <div id="readings" aria-live="polite"></div>
+  <button id="save_plate" disabled>单独下载新版 PNG</button>
+  <button id="save_bundle" disabled>下载复算包（JSON + 脚本）</button>
+</section>
+<section>
+  <h2>工单条件</h2>
+  <form id="job">
+    <label>纸基 <select name="paper">
+      <option value="white">白 (250,249,244)</option>
+      <option value="warm">暖 (241,227,198)</option>
+      <option value="gray">冷灰 (211,217,213)</option>
+    </select></label>
+    <fieldset><legend>各留用版装版偏移（整像素 dx, dy）</legend>
+      <table><thead><tr><th>版</th><th>dx</th><th>dy</th></tr></thead><tbody>
+      <tr><th>C</th><td><input name="cx" type="number" min="-32" max="32" value="0" required></td><td><input name="cy" type="number" min="-32" max="32" value="0" required></td></tr>
+      <tr><th>M</th><td><input name="mx" type="number" min="-32" max="32" value="0" required></td><td><input name="my" type="number" min="-32" max="32" value="0" required></td></tr>
+      <tr><th>Y</th><td><input name="yx" type="number" min="-32" max="32" value="0" required></td><td><input name="yy" type="number" min="-32" max="32" value="0" required></td></tr>
+      <tr><th>K</th><td><input name="kx" type="number" min="-32" max="32" value="0" required></td><td><input name="ky" type="number" min="-32" max="32" value="0" required></td></tr>
+      </tbody></table>
+    </fieldset>
+    <label>共同走纸方向
+      <select name="direction">
+        <option value="right">水平 → 向右走纸</option>
+        <option value="left">水平 ← 向左走纸</option>
+        <option value="down">竖直 ↓ 向下走纸</option>
+        <option value="up">竖直 ↑ 向上走纸</option>
+      </select>
+    </label>
+    <fieldset><legend>各墨拖影比例（0 – 0.5）</legend>
+      <table><thead><tr><th>C</th><th>M</th><th>Y</th><th>K</th></tr></thead><tbody><tr>
+      <td><input name="rc" type="number" min="0" max="0.5" step="0.01" value="0.10" required></td>
+      <td><input name="rm" type="number" min="0" max="0.5" step="0.01" value="0.10" required></td>
+      <td><input name="ry" type="number" min="0" max="0.5" step="0.01" value="0.10" required></td>
+      <td><input name="rk" type="number" min="0" max="0.5" step="0.01" value="0.10" required></td>
+      </tr></tbody></table>
+    </fieldset>
+    <label>总墨上限（%，四版直接+拖影之和）<input name="ink_limit" type="number" min="0" max="400" value="260" required></label>
+    <button>提交复算</button>
+  </form>
+  <div id="verdict"></div>
+</section>
+</main>
+<script type="module" src="repro.js"></script>
+</html>
