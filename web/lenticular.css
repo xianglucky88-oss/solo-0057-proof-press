@@ -1,0 +1,38 @@
+:root{font-family:system-ui,sans-serif;background:#ece5da;color:#332b32}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:1.5rem}
+header{border-bottom:2px solid #594050;margin-bottom:1rem}
+h1{font:clamp(2rem,6vw,3.6rem)/1.1 Georgia,serif;margin:.3em 0}
+h2{font-size:1.15rem;margin:.6em 0}
+a{color:#573946}
+main{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+section{background:#fffaf1;border:1px solid #a29191;padding:1.2rem;border-radius:.45rem}
+label{display:block;margin:.6rem 0;font-size:.9rem}
+input,button,select{font:inherit}
+input[type=number],input[type=text]{border:1px solid #9c7e8b;border-radius:.3rem;padding:.35rem .5rem;background:#fff9f2;width:100%}
+button{border:1px solid #9c7e8b;border-radius:.3rem;padding:.4rem .7rem;background:#573946;color:#fff8ef;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
+fieldset{margin:1rem 0;padding:.6rem;border:1px solid #a29191;border-radius:.35rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.7rem 0}
+.toolbar .file{margin:0}
+.file{position:relative;display:inline-block}
+.file input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file{border:1px dashed #9c7e8b;border-radius:.3rem;padding:.4rem .7rem;background:#fff9f2;font-size:.9rem}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+figure{margin:0}
+figcaption{font-size:.82rem;margin-bottom:.3rem;color:#5d4a55}
+img{width:100%;image-rendering:pixelated;border:1px solid #a29191;background:#fff;display:block}
+img[hidden]{display:none}
+#readings{font-size:.85rem;margin:.6rem 0}
+#readings .pass{color:#1c6b3a}
+#readings .fail{color:#b02727;font-weight:600}
+#readings .cell-table{width:100%;border-collapse:collapse;margin-top:.4rem;font-size:.78rem}
+#readings .cell-table th,#readings .cell-table td{border:1px solid #d8cbcc;padding:.15rem .3rem;text-align:left}
+.badge{display:inline-block;padding:.1rem .45rem;border-radius:999px;font-size:.76rem;margin-left:.35rem}
+.badge.ok{background:#dcefe1;color:#1c6b3a}
+.badge.bad{background:#f6dada;color:#b02727}
+.hint{font-size:.8rem;color:#6b5b63}
+#status{font-weight:600}
+@media(max-width:760px){main{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}}

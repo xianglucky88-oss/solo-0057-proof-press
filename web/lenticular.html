@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光栅翻看卡打样台 · Proof Press</title>
+<link rel="stylesheet" href="lenticular.css">
+<header>
+  <h1>光栅翻看卡打样台</h1>
+  <p><a href="/">← 返回四色套印打样</a></p>
+  <p id="status" role="status">正在准备内置示例工单</p>
+</header>
+<main>
+  <section class="preview">
+    <div class="toolbar">
+      <button id="demo">载入内置示例</button>
+      <label class="file">导入工单 JSON <input type="file" id="order-file" accept="application/json,.json"></label>
+      <button id="export-order">导出当前工单</button>
+    </div>
+    <p id="order-info">未加载工单</p>
+
+    <h2>两角度校样与黑版</h2>
+    <div class="views">
+      <figure><figcaption>角度一 · 正看</figcaption><img id="img-angle0" alt="角度一校样" hidden></figure>
+      <figure><figcaption>角度一 · 超差标记</figcaption><img id="img-angle0-marked" alt="角度一超差标记" hidden></figure>
+      <figure><figcaption>角度二 · 侧看</figcaption><img id="img-angle1" alt="角度二校样" hidden></figure>
+      <figure><figcaption>角度二 · 超差标记</figcaption><img id="img-angle1-marked" alt="角度二超差标记" hidden></figure>
+      <figure><figcaption>交付黑版（套准前）</figcaption><img id="img-plate" alt="套准前黑版" hidden></figure>
+    </div>
+    <div id="readings" aria-live="polite"></div>
+    <div class="toolbar">
+      <button id="save-plate" disabled>下载黑版 PNG</button>
+      <button id="save-proofs" disabled>下载两角度校样 ZIP</button>
+      <label class="file">导入同规格二值黑版（PNG 或 .bin） <input type="file" id="plate-file" accept=".png,.bin,.dat,image/png,application/octet-stream"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>工单设置</h2>
+    <form id="setup">
+      <div class="grid2">
+        <label>纸面横格 <input type="number" name="width" min="1" max="512" value="10" required></label>
+        <label>纸面纵格 <input type="number" name="height" min="1" max="512" value="8" required></label>
+      </div>
+      <div class="grid3">
+        <label>黑版横移 dx <input type="number" name="dx" min="-512" max="512" value="1" required></label>
+        <label>黑版纵移 dy <input type="number" name="dy" min="-512" max="512" value="1" required></label>
+        <label>默认容差 <input type="number" name="tolerance" min="0" max="255" value="5" required></label>
+      </div>
+      <div class="grid2">
+        <label>纸基 RGB <input type="text" name="paper" value="248,246,240" required></label>
+        <label>黑墨 RGB <input type="text" name="ink" value="30,32,36" required></label>
+      </div>
+
+      <fieldset>
+        <legend>目标图与采样表（每个角度）</legend>
+        <p class="hint">目标图按格解析为 RGB；容差图可选，留空用默认容差。采样表为 JSON 数组，按行每格一项，每项是 1–5 个点，例如 <code>[[{"x":0,"y":0,"w":4},{"x":1,"y":0,"w":2}], …]</code>，点须在该格 3×3 邻域内，权重 1–16。</p>
+        <div class="grid2">
+          <label>角度一目标图 <input type="file" name="target0" accept="image/*"></label>
+          <label>角度一容差图（可选） <input type="file" name="tolerance0" accept="image/*"></label>
+          <label>角度二目标图 <input type="file" name="target1" accept="image/*"></label>
+          <label>角度二容差图（可选） <input type="file" name="tolerance1" accept="image/*"></label>
+        </div>
+        <div class="grid2">
+          <label class="file">角度一采样表 <input type="file" name="samples0" accept="application/json,.json"></label>
+          <label class="file">角度二采样表 <input type="file" name="samples1" accept="application/json,.json"></label>
+        </div>
+      </fieldset>
+
+      <button id="solve">求解最少黑格合格版</button>
+    </form>
+    <p id="hint" class="hint"></p>
+  </section>
+</main>
+<script type="module" src="lenticular.js"></script>
+</html>

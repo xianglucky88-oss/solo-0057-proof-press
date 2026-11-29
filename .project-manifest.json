@@ -7,9 +7,14 @@
       "responsibility": "栅格、分色、网屏、套印、合成、覆盖报告、归档以及 HTTP"
     },
     {
+      "id": "lenticular",
+      "path": "lenticular",
+      "responsibility": "光栅工单解析、套准混合与半数偶取整、容差区间、二元约束分支定界求解与两角度校样渲染"
+    },
+    {
       "id": "screen",
       "path": "web",
-      "responsibility": "本地解码、调节参数、比较版图和下载"
+      "responsibility": "本地解码、调节参数、比较版图和下载，光栅台工单编辑、导入评判与超差展示"
     }
   ],
   "workflows": [
@@ -32,6 +37,28 @@
       "failure": "未知纸基拒绝",
       "module_ids": [
         "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "lenticular-solve",
+      "name": "求解两角度合格且黑格最少的黑版",
+      "entry": "提交光栅工单求解",
+      "success": "两角度所有格在逐通道容差内，返回黑格数最少的套准前灰版",
+      "failure": "两角度无法共用合格版时提示无解并保留上次可下载版",
+      "module_ids": [
+        "lenticular",
+        "screen"
+      ]
+    },
+    {
+      "id": "lenticular-grade",
+      "name": "导入二值黑版复算两角度校样",
+      "entry": "导入同规格 PNG 或二进制黑版",
+      "success": "用同一工单输出两角度校样并下载，超差格红色标出",
+      "failure": "尺寸或二值不符拒绝导入",
+      "module_ids": [
+        "lenticular",
         "screen"
       ]
     }
