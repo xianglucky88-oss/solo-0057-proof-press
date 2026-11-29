@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>光栅翻看卡打样台</title><link rel="stylesheet" href="style.css">
+<header><h1>光栅翻看卡</h1><p id="status" role="status">填写工单后求解黑版</p><nav><a href="/">← 四色套印打样台</a></nav></header>
+<main><section class="preview">
+<h2>版面与双角度校样</h2>
+<label>查看 <select id="view">
+<option value="plate">套准前黑版（交付灰图）</option>
+<option value="proof0">角度一直观校样</option>
+<option value="proof1">角度二直观校样</option>
+</select></label>
+<img id="image" alt="黑版或校样" hidden>
+<div id="readings" aria-live="polite"></div>
+<p id="summary"></p>
+<button id="save" disabled>保存当前 PNG</button>
+<button id="bundle" disabled>下载黑版与两角度 ZIP</button>
+<h2>导入二值黑版</h2>
+<label>选择同规格黑版 PNG（黑处满墨、白处留纸）<input type="file" accept="image/png" id="plateFile"></label>
+<button id="clearPlate" disabled>清除导入版，恢复求解模式</button>
+</section>
+<section>
+<h2>工单</h2>
+<form id="orderForm">
+<label>纸面宽（格）<input type="number" name="width" min="1" max="512" value="8" required></label>
+<label>纸面高（格）<input type="number" name="height" min="1" max="512" value="8" required></label>
+<label>纸基 <select name="paper">
+<option value="white">白卡 white</option>
+<option value="warm">暖卡 warm</option>
+<option value="gray">冷灰 gray</option>
+</select></label>
+<fieldset><legend>黑版整格偏移（套准）</legend>
+<label>横移 dx（格）<input type="number" name="offsetX" value="0" required></label>
+<label>纵移 dy（格）<input type="number" name="offsetY" value="0" required></label>
+</fieldset>
+<fieldset><legend>逐通道容差</legend>
+<label>容差方式 <select name="tolMode">
+<option value="single">全表统一</option>
+<option value="grid">逐格（粘贴 JSON）</option>
+</select></label>
+<div id="singleTol">
+<label>R 容差<input type="number" name="tolR" min="0" max="255" value="2" required></label>
+<label>G 容差<input type="number" name="tolG" min="0" max="255" value="2" required></label>
+<label>B 容差<input type="number" name="tolB" min="0" max="255" value="2" required></label>
+</div>
+<label id="gridTolWrap" hidden>逐格容差 JSON（每格一个 RGB 三元组）
+<textarea name="tolGrid" rows="3" placeholder="[[r,g,b], ...]"></textarea></label>
+</fieldset>
+<div id="angleBoxes"></div>
+<button type="submit" id="run">求解 / 校样</button>
+<button type="button" id="exportOrder">导出工单 JSON</button>
+<label>导入工单 JSON<input type="file" accept="application/json,.json" id="orderFile"></label>
+</form>
+</section></main>
+<script type="module" src="lenticular-main.js"></script>
