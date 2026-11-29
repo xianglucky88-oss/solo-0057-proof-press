@@ -1,9 +1,43 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Proof Press</title><link rel="stylesheet" href="style.css">
-<header><h1>Proof Press</h1><p id="status" role="status">Preparing chart</p></header>
-<main><section class="preview"><label>Open image <input type="file" accept="image/*" id="file"></label><button id="chart">Use color chart</button><p id="source">Built-in color chart</p><h2 id="plate-name">Composite proof</h2><img id="image" alt="Composite proof" hidden><label>View <select id="plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option></select></label><div id="readings" aria-live="polite"></div><button id="save" disabled>Save PNG</button> <button id="bundle" disabled>Save plate bundle</button></section>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Proof Press · 导纸轮蹭墨排程</title><link rel="stylesheet" href="style.css">
+<header><h1>Proof Press · 四色打样与导纸轮排程</h1><p id="status" role="status">Preparing chart</p></header>
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="proof" role="tab">单张打样台</button>
+  <button class="tab" data-tab="batch" role="tab">批次排程与实印复验</button>
+</nav>
+<main>
+<section id="tab-proof" class="tab-panel active">
+<section class="preview"><label>Open image <input type="file" accept="image/*" id="file"></label><button id="chart">Use color chart</button><p id="source">Built-in color chart</p><h2 id="plate-name">Composite proof</h2><img id="image" alt="Composite proof" hidden><label>View <select id="plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option></select></label><div id="readings" aria-live="polite"></div><button id="save" disabled>Save PNG</button> <button id="bundle" disabled>Save plate bundle</button></section>
 <section><h2>Press setup</h2><form id="settings"><label>Paper <select name="paper"><option value="white">White</option><option value="warm">Warm</option><option value="gray">Cool gray</option></select></label><label>Black generation (%) <input type="number" name="black" min="0" max="100" value="75" required></label><label>Ink limit (%) <input type="number" name="ink" min="100" max="400" value="260" required></label><label>Screen cell (px, 0–1 = off) <input type="number" name="cell" min="0" max="16" value="5" required></label><fieldset><legend>Registration offsets (px)</legend><table><thead><tr><th>Plate</th><th>X</th><th>Y</th></tr></thead><tbody>
 <tr><th scope="row">C</th><td><input aria-label="Cyan X" name="Cx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Cyan Y" name="Cy" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">M</th><td><input aria-label="Magenta X" name="Mx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Magenta Y" name="My" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">Y</th><td><input aria-label="Yellow X" name="Yx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Yellow Y" name="Yy" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">K</th><td><input aria-label="Black X" name="Kx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Black Y" name="Ky" type="number" min="-32" max="32" value="0" required></td></tr>
-</tbody></table></fieldset><button>Make proof</button></form></section></main><script type="module" src="main.js"></script></html>
+</tbody></table></fieldset><button>Make proof</button></form></section>
+</section>
+
+<section id="tab-batch" class="tab-panel">
+  <section class="batch-controls">
+    <h2>交付单与排程</h2>
+    <p class="muted">交付单固定印张顺序，逐张给出允许装纸方向（normal / reversed）、可清洁空档、保护区（阅读方向 [x0,y0,x1,y1]）与 RGB 灰度级容差。接触点用同一份送纸坐标清单。</p>
+    <div class="button-row">
+      <button id="load-sample" type="button">载入示例交付单</button>
+      <button id="plan-button" type="button" class="primary">生成最少清洁上机计划</button>
+      <button id="verify-button" type="button">按实印记录复验</button>
+    </div>
+    <p id="batch-status" role="status" class="status-line">正在初始化…</p>
+    <div id="plan-summary" class="plan-summary"></div>
+    <details open><summary>交付单 JSON（可编辑后重新规划）</summary>
+      <textarea id="batch-json" spellcheck="false" rows="18"></textarea>
+    </details>
+    <details><summary>实印方向与清洁记录</summary>
+      <p class="muted">班组按实际操作选择每张方向并勾选张前清洁；仅当符合交付单约束时复验才会通过。</p>
+      <div id="run-steps" class="run-steps"></div>
+    </details>
+  </section>
+  <section id="batch-result" class="batch-result"></section>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+<script type="module" src="tabs.js"></script>
+<script type="module" src="batch-main.js"></script>
+</html>

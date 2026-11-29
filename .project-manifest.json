@@ -34,6 +34,28 @@
         "press",
         "screen"
       ]
+    },
+    {
+      "id": "batch-plan",
+      "name": "按交付单生成最少清洁上机计划",
+      "entry": "按交付单生成最少清洁上机计划",
+      "success": "给出各张装纸方向与清洁空档且每张保护区合格",
+      "failure": "无可行计划时明确告知原因",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
+    },
+    {
+      "id": "batch-verify",
+      "name": "按实印记录复验并标注超差落点",
+      "entry": "按实印记录复验并标注超差落点",
+      "success": "输出阅读方向实印合成并可下载，超差指出印张与落点",
+      "failure": "不符合交付单的方向或清洁记录被拒绝",
+      "module_ids": [
+        "press",
+        "screen"
+      ]
     }
   ]
 }
