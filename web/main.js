@@ -4,6 +4,7 @@ import {requestProof} from './request.js';
 import {metrics} from './metrics.js';
 import {preview} from './plates.js';
 import {download} from './download.js';
+import './film.js';
 
 const $=id => document.getElementById(id);
 const setStatus=text => { $('status').textContent=text; };
@@ -44,4 +45,13 @@ $('file').onchange=async event => {
 $('chart').onclick=() => { importID++; input={}; $('file').value=''; $('source').textContent='Built-in color chart'; render(); };
 $('save').onclick=() => { const plate=$('plate').value; download(result.images[plate],'image/png',`proof-press-${plate}.png`); };
 $('bundle').onclick=() => download(result.zip,'application/zip','proof-press-plates.zip');
+function setMode(mode) {
+    const film = mode === 'film';
+    $('film-panel').hidden = !film;
+    $('paper-panel').hidden = film;
+    $('mode-film').classList.toggle('active', film);
+    $('mode-paper').classList.toggle('active', !film);
+}
+$('mode-film').onclick=() => setMode('film');
+$('mode-paper').onclick=() => setMode('paper');
 render();

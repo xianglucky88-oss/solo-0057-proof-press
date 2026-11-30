@@ -1,9 +1,53 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Proof Press</title><link rel="stylesheet" href="style.css">
-<header><h1>Proof Press</h1><p id="status" role="status">Preparing chart</p></header>
-<main><section class="preview"><label>Open image <input type="file" accept="image/*" id="file"></label><button id="chart">Use color chart</button><p id="source">Built-in color chart</p><h2 id="plate-name">Composite proof</h2><img id="image" alt="Composite proof" hidden><label>View <select id="plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option></select></label><div id="readings" aria-live="polite"></div><button id="save" disabled>Save PNG</button> <button id="bundle" disabled>Save plate bundle</button></section>
+<header><h1>Proof Press</h1><nav class="modes"><button id="mode-paper" class="mode active" type="button">Paper proof</button><button id="mode-film" class="mode" type="button">Transparent film job</button></nav><p id="status" role="status">Preparing chart</p></header>
+<main>
+<section id="paper-panel">
+<section class="preview"><label>Open image <input type="file" accept="image/*" id="file"></label><button id="chart">Use color chart</button><p id="source">Built-in color chart</p><h2 id="plate-name">Composite proof</h2><img id="image" alt="Composite proof" hidden><label>View <select id="plate"><option value="proof">Composite proof</option><option value="C">Cyan plate</option><option value="M">Magenta plate</option><option value="Y">Yellow plate</option><option value="K">Black plate</option></select></label><div id="readings" aria-live="polite"></div><button id="save" disabled>Save PNG</button> <button id="bundle" disabled>Save plate bundle</button></section>
 <section><h2>Press setup</h2><form id="settings"><label>Paper <select name="paper"><option value="white">White</option><option value="warm">Warm</option><option value="gray">Cool gray</option></select></label><label>Black generation (%) <input type="number" name="black" min="0" max="100" value="75" required></label><label>Ink limit (%) <input type="number" name="ink" min="100" max="400" value="260" required></label><label>Screen cell (px, 0–1 = off) <input type="number" name="cell" min="0" max="16" value="5" required></label><fieldset><legend>Registration offsets (px)</legend><table><thead><tr><th>Plate</th><th>X</th><th>Y</th></tr></thead><tbody>
 <tr><th scope="row">C</th><td><input aria-label="Cyan X" name="Cx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Cyan Y" name="Cy" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">M</th><td><input aria-label="Magenta X" name="Mx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Magenta Y" name="My" type="number" min="-32" max="32" value="0" required></td></tr>
 <tr><th scope="row">Y</th><td><input aria-label="Yellow X" name="Yx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Yellow Y" name="Yy" type="number" min="-32" max="32" value="0" required></td></tr>
-<tr><th scope="row">K</th><td><input aria-label="Black X" name="Kx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Black Y" name="Ky" type="number" min="-32" max="32" value="0" required></td></tr>
-</tbody></table></fieldset><button>Make proof</button></form></section></main><script type="module" src="main.js"></script></html>
+<tr><th scope="row">K</th><td><input aria-label="Black X" name="Kx" type="number" min="-32" max="32" value="0" required></td><td><input aria-label="Black Ky" name="Ky" type="number" min="-32" max="32" value="0" required></td></tr>
+</tbody></table></fieldset><button>Make proof</button></form></section>
+</section>
+<section id="film-panel" hidden>
+<section class="preview">
+<h2>Film proof</h2>
+<label>Open label map <input type="file" accept="image/*" id="film-file"></label>
+<button id="film-sample" type="button">Load sample job</button>
+<p id="film-source">No label map loaded · red byte = color number, 0 = clear</p>
+<img id="film-image" alt="Film proof" hidden>
+<label>View <select id="film-view"><option value="proofA">Proof on substrate A</option><option value="proofB">Proof on substrate B</option><option value="mask">Failure map</option><option value="W">White plate (pre-registration)</option><option value="C">Cyan plate (pre-registration)</option><option value="M">Magenta plate (pre-registration)</option><option value="Y">Yellow plate (pre-registration)</option><option value="K">Black plate (pre-registration)</option></select></label>
+<div id="film-readings" aria-live="polite"></div>
+<button id="film-save" disabled>Save PNG</button> <button id="film-bundle" disabled>Save five-plate bundle</button>
+</section>
+<section>
+<h2>Film job</h2>
+<form id="film-settings">
+<fieldset><legend>Substrates and white solid (RGB 0–255)</legend>
+<div class="rgb-row"><span>Substrate A</span><input name="baseAr" type="number" min="0" max="255" value="245" required><input name="baseAg" type="number" min="0" max="255" value="245" required><input name="baseAb" type="number" min="0" max="255" value="242" required></div>
+<div class="rgb-row"><span>Substrate B</span><input name="baseBr" type="number" min="0" max="255" value="28" required><input name="baseBg" type="number" min="0" max="255" value="30" required><input name="baseBb" type="number" min="0" max="255" value="34" required></div>
+<div class="rgb-row"><span>White solid</span><input name="whiter" type="number" min="0" max="255" value="252" required><input name="whiteg" type="number" min="0" max="255" value="252" required><input name="whiteb" type="number" min="0" max="255" value="250" required></div>
+</fieldset>
+<fieldset><legend>Allowed color-ink amounts per plate (up to two 8-bit levels; blank = zero only)</legend>
+<table id="film-levels"><thead><tr><th>Plate</th><th>Level 1</th><th>Level 2</th></tr></thead><tbody>
+<tr><th scope="row">C</th><td><input name="lvlC1" type="number" min="1" max="255" value="128"></td><td><input name="lvlC2" type="number" min="1" max="255" value="255"></td></tr>
+<tr><th scope="row">M</th><td><input name="lvlM1" type="number" min="1" max="255" value="128"></td><td><input name="lvlM2" type="number" min="1" max="255" value="200"></td></tr>
+<tr><th scope="row">Y</th><td><input name="lvlY1" type="number" min="1" max="255" value="128"></td><td><input name="lvlY2" type="number" min="1" max="255" value="200"></td></tr>
+<tr><th scope="row">K</th><td><input name="lvlK1" type="number" min="1" max="255" value="128"></td><td><input name="lvlK2" type="number" min="1" max="255" value="255"></td></tr>
+</tbody></table></fieldset>
+<fieldset><legend>Color targets and per-channel tolerance (up to 16 labels)</legend>
+<div class="table-wrap"><table id="film-colors"><thead><tr><th>#</th><th>Target A</th><th>Tol A</th><th>Target B</th><th>Tol B</th></tr></thead><tbody></tbody></table></div>
+</fieldset>
+<fieldset><legend>Registration offsets (px, plates W C M Y K)</legend><table id="film-offsets"><thead><tr><th>Plate</th><th>X</th><th>Y</th></tr></thead><tbody>
+<tr><th scope="row">W</th><td><input name="offWx" type="number" min="-32" max="32" value="0" required></td><td><input name="offWy" type="number" min="-32" max="32" value="0" required></td></tr>
+<tr><th scope="row">C</th><td><input name="offCx" type="number" min="-32" max="32" value="0" required></td><td><input name="offCy" type="number" min="-32" max="32" value="0" required></td></tr>
+<tr><th scope="row">M</th><td><input name="offMx" type="number" min="-32" max="32" value="0" required></td><td><input name="offMy" type="number" min="-32" max="32" value="0" required></td></tr>
+<tr><th scope="row">Y</th><td><input name="offYx" type="number" min="-32" max="32" value="0" required></td><td><input name="offYy" type="number" min="-32" max="32" value="0" required></td></tr>
+<tr><th scope="row">K</th><td><input name="offKx" type="number" min="-32" max="32" value="0" required></td><td><input name="offKy" type="number" min="-32" max="32" value="0" required></td></tr>
+</tbody></table></fieldset>
+<button>Run film job</button>
+</form>
+</section>
+</section>
+</main><script type="module" src="main.js"></script></html>
